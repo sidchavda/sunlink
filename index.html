@@ -16,7 +16,7 @@
     header { position: absolute; inset: 0 0 auto; z-index: 2; border-bottom: 1px solid var(--line); }
     nav { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
     .logo { display: inline-flex; align-items: center; font: 800 1.05rem Manrope, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
-    .logo img { display: block; width: auto; height: 70px; max-width: 215px; object-fit: contain; }
+    .logo img { display: block; width: auto; height: 77px; max-width: 215px; object-fit: contain; }
     .links { display: flex; align-items: center; gap: 1.5rem; color: #d6dadd; font-size: .86rem; }
     .links a:hover, .links a:focus-visible { color: var(--yellow); }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 1.25rem; border: 1px solid transparent; background: var(--yellow); color: #17191b; font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
@@ -55,7 +55,9 @@
     .product-card { overflow: hidden; border: 1px solid rgba(21,25,29,.12); border-radius: .35rem; background: #fff; box-shadow: 0 12px 30px rgba(21,25,29,.08); }
     .product-card { color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
     .product-card:hover, .product-card:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(21,25,29,.16); }
-    .product-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #dce8ef; }
+    .product-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #dce8ef; }
+    .product-media::before { content: ''; position: absolute; inset: -12%; background-image: inherit; background-size: cover; background-position: center; filter: blur(20px) brightness(.65); }
+    .product-card img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
     .product-card .caption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem 1rem; background: var(--yellow); color: #17220f; }
     .product-card h3 { font-size: .9rem; letter-spacing: -.01em; }
     .product-card p { margin: .2rem 0 0; color: rgba(23,34,15,.75); font-size: .72rem; }
@@ -72,14 +74,20 @@
     .cap-number { color: var(--yellow); font: 700 .8rem Manrope; }
     .cap h3 { margin-top: 3rem; font-size: 1.3rem; }
     .enquiry { background: var(--yellow); color: var(--ink); }
-    .enquiry .section-head { margin-bottom: 0; }
+    .enquiry .section-head { align-items: flex-end; margin-bottom: 3rem; gap: 2rem; }
+    .enquiry .eyebrow { color: rgba(21,25,29,.65); }
+    .enquiry .button.outline { flex: 0 0 auto; border-color: rgba(21,25,29,.55); color: var(--ink); }
+    .enquiry .button.outline:hover, .enquiry .button.outline:focus-visible { border-color: var(--ink); background: var(--ink); color: var(--yellow); }
+    .contact-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding-top: 2rem; border-top: 1px solid rgba(21,25,29,.3); }
+    .contact-details strong { display: block; margin-bottom: .75rem; color: rgba(21,25,29,.7); font: 700 .72rem Manrope, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-details a { font-weight: 500; text-decoration: underline; text-underline-offset: .25em; }
+    .contact-details span { color: #3d4145; font-size: .92rem; }
+    .email-list { display: grid; gap: .6rem; }
+    .email-list > div { display: flex; flex-direction: column; }
+    .email-list b { color: rgba(21,25,29,.7); font-size: .72rem; font-weight: 600; }
+    .email-list a { font-size: .9rem; }
+    @media (max-width: 900px) { .enquiry .section-head { display: block; } .enquiry .button.outline { margin-top: 1.5rem; } .contact-details { grid-template-columns: 1fr; gap: 1.5rem; } }
     @media (max-width: 800px) { .links { display: none; } .hero { min-height: 680px; } .featured, .cap-grid { grid-template-columns: 1fr; } .product-grid { grid-template-columns: 1fr 1fr; } .hero-panels { grid-template-columns: 1fr; } .section-head { display: block; } .section-head p { margin-top: 1rem; } }
-    .contact-details strong { display: block; margin-bottom: .35rem; font: 700 .72rem Manrope, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-    .contact-details a { text-decoration: underline; text-underline-offset: .2em; }
-    @media (max-width: 520px) { .contact-details { grid-template-columns: 1fr; } }
-    footer { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
-    footer .shell { display: flex; justify-content: space-between; gap: 1rem; }
-    @media (max-width: 800px) { .links { display: none; } .hero { min-height: 680px; } .featured, .cap-grid { grid-template-columns: 1fr; } .product-grid { grid-template-columns: 1fr 1fr; } .section-head { display: block; } .section-head p { margin-top: 1rem; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero video { display: none; } }
   </style>
 <body>
@@ -94,7 +102,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <video autoplay muted loop playsinline preload="metadata" aria-label="Industrial machinery in operation"><source src="video/01.mp4" type="video/mp4">Your browser does not support video playback.</video>
       <div class="shell hero-content"><div class="eyebrow">Connecting Future</div><h1 id="hero-title">India's Robust and Reliable PV Junction Box Mfg.</h1><p class="lede">Precision-engineered PV junction boxes built for dependable solar installations. Explore real production footage from our working asset library.</p><div class="actions"><a class="button" href="#machinery">Explore Our Products</a><a class="button outline" href="#contact">Discuss Your Requirements</a></div><div class="scroll">Scroll to explore ↓</div></div>
-      <div class="hero-panels" aria-label="Featured products"><a class="hero-panel" href="#products"><div class="hero-panel-copy"><h2>PV Junction Box</h2><p>Manufacturing Process</p></div><img class="hero-panel-thumb" src="img/07-05-solar-card.png" alt="PV Junction Box product"></a><a class="hero-panel" href="#products"><div class="hero-panel-copy"><h2>PV Connectors</h2><p>Watertight Links</p></div><img class="hero-panel-thumb" src="img/014-016-solar-card.png" alt="PV Connectors product"></a></div>
+      <div class="hero-panels" aria-label="Featured products"><a class="hero-panel" href="#products"><div class="hero-panel-copy"><h2>PV Junction Box</h2><p>Manufacturing Process</p></div><img class="hero-panel-thumb" src="img/pv_box.png" alt="PV Junction Box product"></a><a class="hero-panel" href="#products"><div class="hero-panel-copy"><h2>PV Connectors</h2><p>Watertight Links</p></div><img class="hero-panel-thumb" src="img/pv_con.png" alt="PV Connectors product"></a></div>
     </section>
     <section id="machinery" class="showcase" aria-labelledby="machinery-title">
       <div class="shell"><div class="section-head"><div><div class="eyebrow">Featured operation</div><h2 id="machinery-title">See the machinery in motion.</h2></div><p>Use these videos as the starting point for your product catalogue. Replace the labels and descriptions with verified machine names, models, and specifications.</p></div>
@@ -102,12 +110,11 @@
       </div>
     </section>
     <section id="products" class="products" aria-labelledby="products-title"><div class="shell"><div class="section-head"><div><div class="eyebrow">Product range</div><h2 id="products-title">Advanced Manufacturing Capabilities</h2></div><p>Delivering the critical, high-performance components that power sustainable solar infrastructure worldwide.</p></div><div class="product-grid">
-      <a class="product-card" href="pv-junction-box.html"><img src="img/07-05-solar-card.png" alt="PV junction box product views over solar panels"><div class="caption"><div><h3>PV Junction Box</h3><p>Reliable solar junction box solutions</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>
-      <a class="product-card" href="pv-connectors.html"><img src="img/014-016-solar-card.png" alt="PV connector product views over solar panels"><div class="caption"><div><h3>PV Connectors</h3><p>Secure, field-ready connections</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>
+      <a class="product-card" href="pv-junction-box.html"><div class="product-media" style="background-image: url('img/pv_box.png')"><img src="img/pv_box.png" alt="PV junction box product views over solar panels"></div><div class="caption"><div><h3>PV Junction Box</h3><p>Reliable solar junction box solutions</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>
+      <a class="product-card" href="pv-connectors.html"><div class="product-media" style="background-image: url('img/pv_con.png')"><img src="img/pv_con.png" alt="PV connector product views over solar panels"></div><div class="caption"><div><h3>PV Connectors</h3><p>Secure, field-ready connections</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>
     </div></div></section>
     <section id="capabilities" class="capabilities" aria-labelledby="cap-title"><div class="shell"><div class="section-head"><div><div class="eyebrow">Capability framework</div><h2 id="cap-title">A clear path from requirement to result.</h2></div><p>These are editable content blocks, intentionally free of unsupported claims until you provide your actual capabilities.</p></div><div class="cap-grid"><div class="cap"><div class="cap-number">01</div><h3>Engineering &amp; design</h3></div><div class="cap"><div class="cap-number">02</div><h3>Manufacturing &amp; assembly</h3></div><div class="cap"><div class="cap-number">03</div><h3>Testing &amp; commissioning</h3></div></div></div></section>
-    <section id="contact" class="enquiry"><div class="shell"><div class="section-head"><div><div class="eyebrow">Start a conversation</div><h2>Let's build the right solution for your business.</h2></div><a class="button outline" href="mailto:salesnorth@sunlinkpvtech.com">Request a Quote →</a></div><div class="contact-details"><div><strong>Email</strong><a href="mailto:salesnorth@sunlinkpvtech.com">salesnorth@sunlinkpvtech.com</a></div><div><strong>Corporate Office / Billing Address</strong><span>602, RK Empire, Mavdi Circle, 150 feet ring road, Rajkot - 360004, Gujarat, India.</span></div><div><strong>Factory Address / Shipping Address</strong><span>15+16/2, Jay Yogeshwar Industrial Area, Plot No, nr. 66 kV Sub Station, Ravki, Rajkot - 360004, Gujarat, India.</span></div></div></div></section>
+    <section id="contact" class="enquiry"><div class="shell"><div class="section-head"><div><div class="eyebrow">Start a conversation</div><h2>Let's build the right solution for your business.</h2></div><a class="button outline" href="mailto:salesnorth@sunlinkpvtech.com">Request a Quote →</a></div><div class="contact-details"><div><strong>Email</strong><div class="email-list"><div><b>North Email</b><a href="mailto:salesnorth@sunlinkpvtech.com">salesnorth@sunlinkpvtech.com</a></div><div><b>Dir</b><a href="mailto:dir@sunlinkpvtech.com">dir@sunlinkpvtech.com</a></div><div><b>Company Email</b><a href="mailto:info@sunlinkpvtech.com">info@sunlinkpvtech.com</a></div></div></div><div><strong>Corporate Office</strong><span>602, RK Empire, Mavdi Circle, 150 feet ring road, Rajkot - 360004, Gujarat, India.</span></div><div><strong>Factory Address</strong><span>15+16/2, Jay Yogeshwar Industrial Area, Plot No, nr. 66 kV Sub Station, Ravki, Rajkot - 360035, Gujarat, India.</span></div></div></div></section>
   </main>
-  <footer><div class="shell"><span>PV Junction Box Manufacturing · Connecting Future</span><span><a href="mailto:salesnorth@sunlinkpvtech.com">salesnorth@sunlinkpvtech.com</a> · Rajkot, Gujarat 360004</span></div></footer>
 </body>
 </html>

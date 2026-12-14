@@ -14,7 +14,7 @@
     .shell { width: min(1080px, calc(100% - 48px)); margin: auto; }
     header { padding: 1rem 0; background: #fff; border-bottom: 1px solid var(--line); }
     nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .logo img { display: block; width: auto; height: 70px; max-width: 205px; object-fit: contain; }
+    .logo img { display: block; width: auto; height: 77px; max-width: 205px; object-fit: contain; }
     .back { font-size: .82rem; font-weight: 600; }
     .back:hover { color: var(--green); }
     .hero { padding: 3.5rem 0 2.5rem; text-align: center; background: linear-gradient(180deg, #f7fbfa, #eef6f3); }
@@ -29,10 +29,15 @@
     section { padding: 4rem 0; }
     .parameters { padding: 3.5rem 0; border-top: 1px solid var(--line); background: #fff; }
     .parameters h2 { text-align: center; font-size: clamp(1.8rem, 4vw, 2.8rem); }
-    .parameter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 960px; margin: 2rem auto 0; }
-    .parameter { padding: 1rem; border: 1px solid var(--line); background: #f7fbfa; }
-    .parameter strong { display: block; color: var(--ink); font-size: .72rem; }
-    .parameter span { display: block; margin-top: .25rem; color: #163f7a; font: 800 1.15rem Manrope, sans-serif; }
+    .lead { max-width: 720px; margin: 1rem auto 2rem; text-align: center; color: var(--muted); }
+    .feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 960px; margin: 0 auto 2rem; padding: 0; list-style: none; }
+    .feature-list li { position: relative; padding: 1rem 1rem 1rem 2.6rem; border: 1px solid var(--line); background: #f7fbfa; font-size: .85rem; }
+    .feature-list li::before { content: '✓'; position: absolute; left: 1rem; top: 1rem; color: var(--green); font-weight: 800; }
+    .spec-table { width: 100%; max-width: 960px; margin: 0 auto; border-collapse: collapse; background: #fff; }
+    .spec-table th, .spec-table td { padding: .8rem 1rem; border: 1px solid var(--line); text-align: left; font-size: .85rem; }
+    .spec-table th { width: 40%; background: #edf5f3; font-weight: 600; }
+    .spec-table td { color: #163f7a; font-weight: 600; }
+    .cable-block { border-top: 1px solid var(--line); background: #f7fbfa; }
     .model { border-top: 1px solid var(--line); }
     .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
     .model-copy h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
@@ -55,14 +60,15 @@
     .statement p { max-width: 650px; color: #bdd1c9; }
     .button { display: inline-flex; align-items: center; min-height: 44px; margin-top: .75rem; padding: 0 1.1rem; background: var(--green); color: #102f40; font-weight: 800; font-size: .75rem; text-transform: uppercase; }
     footer { padding: 1.5rem 0; color: var(--muted); font-size: .78rem; }
-    @media (max-width: 700px) { .shell { width: min(100% - 32px, 1080px); } .hero-product, .model-grid { grid-template-columns: 1fr; } .hero-product img { height: 145px; } .parameter-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .statement-box { padding: 1.5rem; } }
+    @media (max-width: 700px) { .shell { width: min(100% - 32px, 1080px); } .hero-product, .model-grid { grid-template-columns: 1fr; } .hero-product img { height: 145px; } .feature-list { grid-template-columns: 1fr; } .spec-table th { width: 50%; } .stats { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .statement-box { padding: 1.5rem; } }
   </style>
 </head>
 <body>
   <header><nav class="shell" aria-label="Product navigation"><a class="logo" href="index.html#top" aria-label="Sunlink PV Tech home"><img src="logo-clean.png" alt="Sunlink PV Tech — Connecting Future"></a><a class="back" href="index.html#products">← Back to products</a></nav></header>
   <main>
-    <section class="hero"><div class="shell"><div class="eyebrow">PV Connectors</div><h1>Big on performance.</h1><p>Precision-engineered connectivity components for dependable solar installations.</p><div class="hero-product"><img src="img/014.png" alt="PV connector view 014"><img src="img/016.png" alt="PV connector view 016"><img src="img/014-016-solar-card.png" alt="PV connector product views over solar panels"></div><div class="badges"><span>Product views</span><span>Connector assembly</span><span>Watertight links</span></div></div></section>
-    <section class="parameters"><div class="shell"><div class="eyebrow" style="text-align:center">Product parameters</div><h2>PV CONNECTORS</h2><div class="parameter-grid"><div class="parameter"><strong>Connector Views</strong><span>014 / 016</span></div><div class="parameter"><strong>Application</strong><span>Solar Systems</span></div><div class="parameter"><strong>Connection Type</strong><span>PV Connector</span></div><div class="parameter"><strong>Product Focus</strong><span>Watertight Links</span></div><div class="parameter"><strong>Assembly</strong><span>Field-Ready Design</span></div><div class="parameter"><strong>Specification</strong><span>Confirm on Enquiry</span></div></div></div></section>
+    <section class="hero"><div class="shell"><div class="eyebrow">PV Connectors</div><h1>Big on performance.</h1><p>Precision-engineered connectivity components for dependable solar installations.</p><div class="hero-product"><img src="img/014.png" alt="PV connector view 014"><img src="img/016.png" alt="PV connector view 016"><img src="img/connectors.png" alt="Solar PV connectors – assembled and open views"></div><div class="badges"><span>Product views</span><span>Connector assembly</span><span>Watertight links</span></div></div></section>
+    <section class="parameters"><div class="shell"><div class="eyebrow" style="text-align:center">Product 01</div><h2>SOLAR PV CONNECTORS – SL01</h2><p class="lead">Superior materials, a wide operating temperature range, IP68 protection, and dependable efficiency for solar PV systems.</p><ul class="feature-list"><li>Excellence in Design and Material: Crafted with superior material and easy to connect with grip.</li><li>Wide Temperature Operating Range: Functionality in diverse environments guaranteed.</li><li>IP68 Rating: Superior protection against dust and water ingress.</li><li>Safeguarding Your Solar PV System: Optimal efficiency and longevity ensured.</li></ul><table class="spec-table"><tbody><tr><th>Type</th><td>SL01</td></tr><tr><th>Rated Current</th><td>35 A – 4 mm², 6 mm²</td></tr><tr><th>Rated Voltage</th><td>1500 V DC</td></tr><tr><th>Contact Resistance</th><td>≤ 0.5 mΩ</td></tr><tr><th>Flame Class</th><td>UL94-V0</td></tr><tr><th>Protection Rating</th><td>IP68</td></tr><tr><th>Operating Temperature</th><td>-40°C to +85°C</td></tr></tbody></table></div></section>
+    <section class="parameters cable-block"><div class="shell"><div class="eyebrow" style="text-align:center">Product 02</div><h2>SOLAR DC CABLE</h2><p class="lead">Electron beam cross-linked construction for durable, safe, and reliable solar cabling.</p><ul class="feature-list"><li>Electron Beam Cross-Linked Compound: Technology for durability and reliability.</li><li>UV, Ozone, and High Temperature Resistance.</li><li>Flame Retardant and Low Smoke Emission: Prioritizing safety.</li><li>Halogen-Free.</li><li>Excellent Encapsulation.</li></ul><table class="spec-table"><tbody><tr><th>Type of Cable</th><td>Solar DC Cable</td></tr><tr><th>Application Standard</th><td>EN 50618 &amp; IEC 62930</td></tr><tr><th>Conductor</th><td>Tinned copper as per IEC 60228, class</td></tr><tr><th>Insulator / Sheath</th><td>XLPO / Black</td></tr><tr><th>Nominal Voltage</th><td>1500 V DC</td></tr><tr><th>Operating Temperature</th><td>-40°C to +85°C</td></tr><tr><th>Test Voltage</th><td>6.5 kV AC, 50 Hz</td></tr></tbody></table></div></section>
     <section class="model"><div class="shell model-grid"><div class="model-copy"><div class="eyebrow">Product view</div><h2>Secure connection. Clear assembly.</h2><p>Product views show the connector housing, locking features, and connection arrangement. Confirm the exact configuration and requirements with our team.</p></div><div class="model-image"><img src="img/014.png" alt="PV connector view 014"></div></div></section>
     <section class="model"><div class="shell model-grid"><div class="model-image"><img src="img/016.png" alt="PV connector view 016"></div><div class="model-copy"><div class="eyebrow">Assembly view</div><h2>Built for solar-system integration.</h2><p>Use the product enquiry below for verified specifications, compatibility, and application details.</p></div></div></section>
     <section class="shell"><div class="stats"><div class="stat"><strong>2</strong><span>Connector views shown</span></div><div class="stat"><strong>014</strong><span>Connector view</span></div><div class="stat"><strong>016</strong><span>Connector view</span></div><div class="stat"><strong>PV</strong><span>Solar application</span></div></div><div class="benefits"><div class="benefit">Secure Connection Design</div><div class="benefit">Field-Ready Assembly</div><div class="benefit">Solar-System Integration</div><div class="benefit">Reliable Connectivity</div><div class="benefit">Confirm Specifications with Enquiry</div></div></section>
